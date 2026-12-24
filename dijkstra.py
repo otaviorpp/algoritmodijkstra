@@ -30,6 +30,8 @@ class Grafo:
 
         for _ in range(len(self.vertices)):
             vertice_atual = self.encontrar_vertice_menor_distancia(distancias, visitados)
+            if vertice_atual is None:
+                break  # o que sobrou não tem caminho a partir da origem
             visitados[vertice_atual] = True
             for vertice_adjacente, distancia in self.vertices[vertice_atual].items():
                 nova_distancia = distancias[vertice_atual] + distancia
@@ -39,20 +41,10 @@ class Grafo:
         return distancias
 
 
-# Criando o grafo e adicionando vértices e arestas
-grafo = Grafo()
+CIDADES = ["Criciúma", "Içara", "Forquilhinha", "Siderópolis", "Cocal do Sul", "Nova Veneza",
+           "Urussanga", "Balneário Rincão", "Morro da Fumaça"]
 
-grafo.adicionar_vertice(0)  # Criciuma
-grafo.adicionar_vertice(1)  # Içara
-grafo.adicionar_vertice(2)  # Forquilhinha
-grafo.adicionar_vertice(3)  # Sideropolis
-grafo.adicionar_vertice(4)  # Cocal do Sul
-grafo.adicionar_vertice(5)  # Nova Veneza
-grafo.adicionar_vertice(6)  # Urussanga
-grafo.adicionar_vertice(7)  # Balneario Rincão
-grafo.adicionar_vertice(8)  # Morro da Fumaça
-
-
+# Distâncias do exercício. A posição na linha e na coluna segue a ordem de CIDADES.
 matriz_adjacencia = [
     [0, 4, 8, 0, 0, 0, 0, 0, 0],  # Criciuma (ponto 0)
     [4, 0, 11, 0, 0, 0, 0, 0, 0],  # Içara 
@@ -65,12 +57,18 @@ matriz_adjacencia = [
     [0, 0, 0, 0, 0, 0, 9, 10, 0],  # Morro da Fumaça 
 ]
 
-for i in range(len(matriz_adjacencia)):
-    for j in range(len(matriz_adjacencia[i])):
-        if matriz_adjacencia[i][j] != 0:
-            grafo.adicionar_aresta(i, j, matriz_adjacencia[i][j])
 
-distancias = grafo.dijkstra(0)  # 'Criciuma' corresponde ao ponto 0
+def montar_grafo():
+    grafo = Grafo()
+    for cidade in CIDADES:
+        grafo.adicionar_vertice(cidade)
+    for i, linha in enumerate(matriz_adjacencia):
+        for j, distancia in enumerate(linha):
+            if distancia != 0:
+                grafo.adicionar_aresta(CIDADES[i], CIDADES[j], distancia)
+    return grafo
 
-for vertice, distancia in distancias.items():
-    print(f'Distância mínima de Criciuma até {vertice}: {distancia}')
+
+if __name__ == "__main__":
+    for cidade, distancia in montar_grafo().dijkstra("Criciúma").items():
+        print(f"Distância mínima de Criciúma até {cidade}: {distancia}")

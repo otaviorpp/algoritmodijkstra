@@ -1,6 +1,15 @@
-# Algoritmo Dijkstra 
-Projeto da faculdade (estrutura de dados) de implementação do algoritmo de dijkstra em python
+# Algoritmo de Dijkstra
 
+Projeto da faculdade (estrutura de dados): achar a menor distância entre Criciúma e as cidades vizinhas, em Python.
+
+```
+python dijkstra.py
+python -m unittest
+```
+
+Escrito em 2023. Em 2026 ganhou testes, nomes de cidade no resultado e tratamento para cidade sem caminho. As distâncias são as do exercício e têm um [problema conhecido](https://github.com/otaviorpp/algoritmodijkstra/issues): não use como distância real.
+
+## Enunciado
 
 PROBLEMA DO CAMINHO MÍNIMO <br/>
 Uma pequena empresa transportadora envia diariamente seu caminhão para diversas
